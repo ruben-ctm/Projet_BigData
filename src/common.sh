@@ -42,9 +42,9 @@ spark_run() {  # lance un script Spark : python3 si pyspark est importable, sino
   else "${SPARK_HOME:-/opt/spark}/bin/spark-submit" --master 'local[4]' "$@"; fi
 }
 
-need_py() {  # dependances Python hors Spark : duckdb, pyarrow
-  "$PY" -c 'import duckdb, pyarrow' 2>/dev/null && return 0
-  "$PY" -m pip install --user -q duckdb pyarrow 2>/dev/null || uv pip install --system --break-system-packages -q duckdb pyarrow
+need_py() {  # dependances Python hors Spark : duckdb, pyarrow, polars
+  "$PY" -c 'import duckdb, pyarrow, polars' 2>/dev/null && return 0
+  "$PY" -m pip install --user -q duckdb pyarrow polars 2>/dev/null || uv pip install --system --break-system-packages -q duckdb pyarrow polars
 }
 
 # Mémoire du driver Spark (mode local[4]) : ajuster à la limite du pod
