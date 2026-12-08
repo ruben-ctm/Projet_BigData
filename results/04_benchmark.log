@@ -1,0 +1,22 @@
+== 2026-12-08 09:48:34 | user-r-combe-tamain-ece | DEBUT 04_benchmark
+== 2026-12-08 09:48:41 | user-r-combe-tamain-ece | copie locale de silver pour les mesures
+== 2026-12-08 09:48:43 | user-r-combe-tamain-ece | benchmark
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+/opt/spark/python/pyspark/testing/utils.py:127: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
+  require_minimum_pandas_version()
+26/12/08 09:48:48 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Demarrage de la session Spark : 9231 ms
+Spark, Parquet, shuffle=8          Spark   Parquet      1246 ms |     1155 ms |      971 ms |      939 ms |      788 ms   mediane      971 ms
+Spark, Parquet, shuffle=200 (defaut) Spark   Parquet       734 ms |      648 ms |      880 ms |      824 ms |      929 ms   mediane      824 ms
+Spark, CSV brut, shuffle=8         Spark   CSV           949 ms |      899 ms |      745 ms |      914 ms |      664 ms   mediane      899 ms
+DuckDB, Parquet                    DuckDB  Parquet        30 ms |       38 ms |       34 ms |       28 ms |       27 ms   mediane       30 ms
+DuckDB, CSV brut                   DuckDB  CSV           324 ms |      311 ms |      312 ms |      297 ms |      297 ms   mediane      311 ms
+Polars, Parquet                    Polars  Parquet        23 ms |       21 ms |       21 ms |       17 ms |       16 ms   mediane       21 ms
+Polars, CSV brut                   Polars  CSV            37 ms |       37 ms |       43 ms |       40 ms |       36 ms   mediane       37 ms
+Resultats identiques entre moteurs/formats : OUI
+Taille : CSV brut 3901269 octets ; silver Parquet 1129655 octets (x3.5 plus petit)
+BENCHMARK OK -> /home/onyxia/work/Projet_BigData/results/benchmark.csv
+== 2026-12-08 09:49:22 | user-r-combe-tamain-ece | FIN 04_benchmark

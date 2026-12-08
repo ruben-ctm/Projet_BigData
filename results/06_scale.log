@@ -1,0 +1,32 @@
+== 2026-12-08 09:57:06 | user-r-combe-tamain-ece | DEBUT 06_scale
+== 2026-12-08 09:57:09 | user-r-combe-tamain-ece | copie locale du brut depuis S3
+total 3820
+-rw-r--r-- 1 onyxia users  396896 Dec  8 09:45 airlines.dat
+-rw-r--r-- 1 onyxia users 1127225 Dec  8 09:45 airports.dat
+-rw-r--r-- 1 onyxia users     538 Dec  8 09:45 MANIFEST.txt
+-rw-r--r-- 1 onyxia users 2377148 Dec  8 09:45 routes.dat
+== 2026-12-08 09:57:10 | user-r-combe-tamain-ece | mesure du passage a l'echelle
+x1    DuckDB  CSV           2.4 Mo  mediane       308 ms
+x1    DuckDB  Parquet       0.5 Mo  mediane       162 ms
+x10   DuckDB  CSV          23.8 Mo  mediane       471 ms
+x10   DuckDB  Parquet       4.6 Mo  mediane       170 ms
+x100  DuckDB  CSV         237.7 Mo  mediane      1742 ms
+x100  DuckDB  Parquet      45.2 Mo  mediane       305 ms
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+/opt/spark/python/pyspark/testing/utils.py:127: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
+  require_minimum_pandas_version()
+26/12/08 09:57:40 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+x1    Spark   CSV           2.4 Mo  mediane      1046 ms
+x1    Spark   Parquet       0.5 Mo  mediane       662 ms
+x10   Spark   CSV          23.8 Mo  mediane      1074 ms
+x10   Spark   Parquet       4.6 Mo  mediane       604 ms
+x100  Spark   CSV         237.7 Mo  mediane      4100 ms
+x100  Spark   Parquet      45.2 Mo  mediane       872 ms
+Resultats identiques entre moteurs et formats pour chaque facteur : OUI
+SCALE TEST OK -> /home/onyxia/work/Projet_BigData/results/scale_test.csv
+== 2026-12-08 09:58:45 | user-r-combe-tamain-ece | espace disque utilise par les jeux repliques
+300M	/home/onyxia/work/Projet_BigData/data/scale
+== 2026-12-08 09:58:45 | user-r-combe-tamain-ece | FIN 06_scale

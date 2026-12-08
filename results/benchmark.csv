@@ -1,0 +1,11 @@
+variante,moteur,format,ms_runs,mediane_ms,min_ms
+"Spark, Parquet, shuffle=8",Spark,Parquet,1246;1155;971;939;788,971,788
+"Spark, Parquet, shuffle=200 (defaut)",Spark,Parquet,734;648;880;824;929,824,648
+"Spark, CSV brut, shuffle=8",Spark,CSV,949;899;745;914;664,899,664
+"DuckDB, Parquet",DuckDB,Parquet,30;38;34;28;27,30,27
+"DuckDB, CSV brut",DuckDB,CSV,324;311;312;297;297,311,297
+"Polars, Parquet",Polars,Parquet,23;21;21;17;16,21,16
+"Polars, CSV brut",Polars,CSV,37;37;43;40;36,37,36
+demarrage session Spark,Spark,-,9231,9231,9231
+taille CSV brut (octets),-,CSV,3901269,3901269,3901269
+taille silver Parquet (octets),-,Parquet,1129655,1129655,1129655

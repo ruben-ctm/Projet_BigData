@@ -1,0 +1,13 @@
+facteur,moteur,format,taille_octets,mediane_ms
+1,DuckDB,CSV,2377148,308
+1,DuckDB,Parquet,523736,162
+10,DuckDB,CSV,23771480,471
+10,DuckDB,Parquet,4605440,170
+100,DuckDB,CSV,237714800,1742
+100,DuckDB,Parquet,45216398,305
+1,Spark,CSV,2377148,1046
+1,Spark,Parquet,523736,662
+10,Spark,CSV,23771480,1074
+10,Spark,Parquet,4605440,604
+100,Spark,CSV,237714800,4100
+100,Spark,Parquet,45216398,872

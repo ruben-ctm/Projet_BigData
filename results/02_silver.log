@@ -1,0 +1,51 @@
+== 2026-12-08 09:46:03 | user-r-combe-tamain-ece | DEBUT 02_silver
+== 2026-12-08 09:46:04 | user-r-combe-tamain-ece | silver : Spark nettoie le brut s3://user-r-combe-tamain-ece/openflights/raw/
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+/opt/spark/python/pyspark/testing/utils.py:127: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
+  require_minimum_pandas_version()
+26/12/08 09:46:12 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+=== RAPPORT QUALITE ===
+{
+  "airports_total": 7698,
+  "airports_iata_null": 1626,
+  "airports_iata_dupliques": 0,
+  "airports_latitude_hors_plage": 0,
+  "airports_longitude_hors_plage": 0,
+  "airports_tz_name_null": 1021,
+  "airlines_total": 6162,
+  "airlines_inactives": 4906,
+  "airlines_active_inconnu": 1,
+  "airlines_iata_absent": 4628,
+  "routes_total": 67663,
+  "routes_src_id_null": 220,
+  "routes_dst_id_null": 221,
+  "routes_airline_id_null": 479,
+  "routes_airline_id_inconnu": 0,
+  "routes_exactement_dupliquees": 0,
+  "routes_src_id_inconnu": 263,
+  "routes_dst_id_inconnu": 267,
+  "routes_src_code_incoherent": 362,
+  "routes_dst_code_incoherent": 365,
+  "routes_codeshare": 14597,
+  "routes_avec_escale": 11,
+  "routes_valides": 66771,
+  "routes_rejetees": 892,
+  "rejet_dst_id_inconnu": 210,
+  "rejet_dst_id_null": 203,
+  "rejet_src_id_inconnu": 259,
+  "rejet_src_id_null": 220
+}
+SILVER OK routes_valides=66771 routes_rejetees=892
+== 2026-12-08 09:46:56 | user-r-combe-tamain-ece | contenu de silver/
+2026-12-08 09:46:47  188.6 KiB openflights/silver/airlines/part-00000-61b136e3-b9f6-4011-8971-d76a7208ce2e-c000.snappy.parquet
+2026-12-08 09:46:45  424.7 KiB openflights/silver/airports/part-00000-6f35aced-234c-4325-81d5-f7ed2f4c15fc-c000.snappy.parquet
+2026-12-08 09:46:55  717 Bytes openflights/silver/quality_report/part-00000-d7d2f558-b5a8-4c80-93e2-da1ee5c72a44-c000.csv
+2026-12-08 09:46:49  473.4 KiB openflights/silver/routes/part-00000-4365785c-e16c-45f1-ac7f-be8cd5b3e46e-c000.snappy.parquet
+2026-12-08 09:46:51   16.5 KiB openflights/silver/routes_rejected/part-00000-3b0f1636-71d1-45f3-b88b-32e89a160b35-c000.snappy.parquet
+== 2026-12-08 09:46:58 | user-r-combe-tamain-ece | FIN 02_silver

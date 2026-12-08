@@ -1,0 +1,52 @@
+== 2026-12-08 09:47:20 | user-r-combe-tamain-ece | DEBUT 03_gold
+== 2026-12-08 09:47:21 | user-r-combe-tamain-ece | gold : construction de hubs
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+/opt/spark/python/pyspark/testing/utils.py:127: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
+  require_minimum_pandas_version()
+26/12/08 09:47:26 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+== 2026-12-08 09:47:42 | user-r-combe-tamain-ece | DEBUT 03_gold
+== 2026-12-08 09:47:43 | user-r-combe-tamain-ece | gold : construction de hubs
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+/opt/spark/python/pyspark/testing/utils.py:127: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
+  require_minimum_pandas_version()
+26/12/08 09:47:48 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+=== TOP 10 HUBS (apres nettoyage) ===
++----------+----+------------------------------------------------+--------------+----------+--------------+--------+------------+
+|rank_clean|iata|name                                            |country       |routes_out|routes_out_raw|rank_raw|airlines_out|
++----------+----+------------------------------------------------+--------------+----------+--------------+--------+------------+
+|1         |ATL |Hartsfield Jackson Atlanta International Airport|United States |915       |915           |1       |37          |
+|2         |ORD |Chicago O'Hare International Airport            |United States |558       |558           |2       |46          |
+|3         |PEK |Beijing Capital International Airport           |China         |531       |535           |3       |81          |
+|4         |LHR |London Heathrow Airport                         |United Kingdom|525       |527           |4       |86          |
+|5         |CDG |Charles de Gaulle International Airport         |France        |524       |524           |5       |108         |
+|6         |FRA |Frankfurt am Main Airport                       |Germany       |497       |497           |6       |100         |
+|7         |LAX |Los Angeles International Airport               |United States |489       |492           |7       |62          |
+|8         |DFW |Dallas Fort Worth International Airport         |United States |469       |469           |8       |33          |
+|9         |JFK |John F Kennedy International Airport            |United States |456       |456           |9       |74          |
+|10        |AMS |Amsterdam Airport Schiphol                      |Netherlands   |453       |453           |10      |79          |
++----------+----+------------------------------------------------+--------------+----------+--------------+--------+------------+
+only showing top 10 rows
+=== MOUVEMENTS DE RANG (|rank_raw - rank_clean| > 0 parmi les 20 premiers) ===
++----------+----+--------+----------+
+|rank_clean|iata|rank_raw|rank_shift|
++----------+----+--------+----------+
+|14        |MUC |15      |1         |
+|14        |MIA |15      |1         |
+|19        |HKG |20      |1         |
+|19        |ISL |3179    |3160      |
++----------+----+--------+----------+
+
+GOLD OK hubs=3199
+== 2026-12-08 09:48:18 | user-r-combe-tamain-ece | contenu de gold/
+2026-12-08 09:48:13    0 Bytes openflights/gold/hubs/_SUCCESS
+2026-12-08 09:48:12  134.8 KiB openflights/gold/hubs/part-00000-95d29bd5-c6bc-4c40-9a1e-803d9992c9b7-c000.snappy.parquet
+== 2026-12-08 09:48:19 | user-r-combe-tamain-ece | FIN 03_gold
