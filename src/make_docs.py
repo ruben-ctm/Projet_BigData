@@ -13,6 +13,7 @@ from datetime import datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, os.environ.get("RESULTS_DIR", "results"))
 RAW = os.path.join(ROOT, os.environ.get("DATA_DIR", "data"), "raw")
+REPO = "https://github.com/ruben-ctm/Projet_BigData"
 STEPS = ["01_ingest", "02_silver", "03_gold", "04_benchmark", "05_verify", "06_scale"]
 
 
@@ -105,6 +106,12 @@ def env():
                 k, v = line.split(":", 1)
                 out[k.strip()] = v.strip()
     return out
+
+
+def driver():
+    """Memoire du driver Spark lors du run (results/environnement.txt), ex. 2g -> 2 Go."""
+    v = env().get("spark_driver_memory", "3g")
+    return v[:-1] + " Go" if v.lower().endswith("g") else v
 
 
 def manifest():
@@ -243,7 +250,7 @@ def doc_echelle():
 `src/06_scale.sh` reprend le brut depuis S3, r\u00e9plique `routes.dat` \u00d71, \u00d710 et \u00d7100 sur le disque du service, puis
 `src/scale_test.py` rejoue la m\u00eame requ\u00eate avec cinq ex\u00e9cutions (m\u00e9diane) apr\u00e8s un warm-up. \u00c0 \u00d7100 : {n(routes100)} routes,
 {mo(csv100)} Mo en CSV et {mo(pq100)} Mo en Parquet{disk}. Service `vscode-pyspark`, namespace `user-r-combe-tamain-ece`,
-pod \u00e0 4 CPU maximum et 3800Mi, Spark en `local[4]` avec un driver de 3 Go, ex\u00e9cution du **{fr_date(d0)}** ({hm(d0)}\u2013{hm(d1)} UTC).
+pod \u00e0 4 CPU maximum et 3800Mi, Spark en `local[4]` avec un driver de {driver()}, ex\u00e9cution du **{fr_date(d0)}** ({hm(d0)}\u2013{hm(d1)} UTC).
 Traces : `results/06_scale.log`, `results/scale_test.csv`. R\u00e9sultats identiques entre moteurs et formats pour chaque facteur.
 
 | Moteur, format | \u00d71 | \u00d710 | \u00d7100 | Croissance \u00d71 \u2192 \u00d7100 |
@@ -318,7 +325,7 @@ Les cinq premiers : {first5}. {changed_txt}{isl_txt} Les chiffres viennent de `r
 ## Ressources du run
 Service `vscode-pyspark` du namespace `{e.get('namespace', 'user-r-combe-tamain-ece')}`, pod `{e.get('pod', 'inconnu')}` : CPU garanti 100m /
 limite 4000m (`cpu.max` = `{cpu}`), m\u00e9moire garantie 400Mi / limite 3800Mi (`memory.max` = {mem_txt} octets). `nproc` renvoie
-{e.get('nproc', '?')}, mais Spark est limit\u00e9 \u00e0 4 threads (`local[4]`), avec un driver de {e.get('spark_driver_memory', '3g').replace('g', ' Go')}.
+{e.get('nproc', '?')}, mais Spark est limit\u00e9 \u00e0 4 threads (`local[4]`), avec un driver de {driver()}.
 Quota du namespace : limites 4 CPU / 4 Gi, demandes 1 CPU / 1 Gi, 8 pods, 20 Gi de stockage. Dur\u00e9e des six \u00e9tapes (UTC, {day}) :
 {", ".join(f"{s} s" for s in secs[:-1])} et {secs[-1]} s, soit {duree(sum(secs))} au total.
 
@@ -365,7 +372,7 @@ def doc_mesures():
 Requ\u00eate mesur\u00e9e : top 10 des a\u00e9roports par routes sortantes, en validant les deux extr\u00e9mit\u00e9s de chaque route quel que soit
 le format. Le m\u00eame r\u00e9sultat est v\u00e9rifi\u00e9 pour tous les moteurs et formats (\u00ab Resultats identiques : OUI \u00bb dans
 `results/04_benchmark.log`). Ex\u00e9cution du **{fr_date(d0)}** ({hm(d0)} UTC) sur Onyxia, service `vscode-pyspark` du namespace
-`user-r-combe-tamain-ece` : limite 4 CPU et 3800Mi, Spark en `local[4]`, driver 3 Go. Un warm-up hors mesure, puis cinq ex\u00e9cutions
+`user-r-combe-tamain-ece` : limite 4 CPU et 3800Mi, Spark en `local[4]`, driver {driver()}. Un warm-up hors mesure, puis cinq ex\u00e9cutions
 par variante dans un ordre al\u00e9atoire reproductible (`BENCH_SEED`). Source : `results/benchmark.csv`.
 
 | Variante | Ex\u00e9cutions (ms) | M\u00e9diane (ms) | Min (ms) |
@@ -409,6 +416,8 @@ def doc_readme():
     sha = re.search(r"openflights/([0-9a-f]{7})[0-9a-f]*/data", m["source"])
     version = f"version fig\u00e9e au commit `{sha.group(1)}`" if sha else "branche `master`"
     total, val, rej = q["routes_total"], q["routes_valides"], q["routes_rejetees"]
+    repro = ("   Une reproduction compl\u00e8te depuis un second namespace est dans `results/reproduction_antoine/`.\n"
+             if os.path.isdir(os.path.join(RES, "reproduction_antoine")) else "")
     write("README.md", f"""# Framework Big Data : hubs a\u00e9riens mondiaux
 
 ## Auteurs
@@ -419,7 +428,7 @@ COMBE-TAMAIN Ruben, REVERSAT Antoine, DREAN-AVRILLON Edwin.
 
 - Compte Onyxia (Datalab) avec un bucket S3 personnel, ici `user-r-combe-tamain-ece` (par d\u00e9faut, le bucket est le namespace du service).
 - Service **`vscode-pyspark`** (Spark, Python 3, `aws`, `git` inclus) : CPU limite 4000m, m\u00e9moire limite 3800Mi. Spark tourne en
-  `local[4]` avec un driver de 3 Go (`SPARK_DRIVER_MEMORY=3g`, d\u00e9fini dans `src/common.sh`).
+  `local[4]` ; m\u00e9moire du driver fix\u00e9e par `SPARK_DRIVER_MEMORY` (3g par d\u00e9faut dans `src/common.sh`, {driver()} lors du run officiel).
 - Supprimer les autres services du namespace avant de lancer : le quota (4 CPU / 4 Gi) plafonne le pod (voir `docs/historique.md`).
 - `duckdb`, `pyarrow` et `polars` sont install\u00e9s au besoin par `src/common.sh` (acc\u00e8s r\u00e9seau pip requis).
 
@@ -444,7 +453,7 @@ et cela modifie-t-il le classement ? Comment les temps de Spark, DuckDB et Polar
 
 0. **Onyxia** : Catalogue de services \u2192 `vscode-pyspark` \u2192 r\u00e9gler CPU/m\u00e9moire (ci-dessus) \u2192 Lancer \u2192 Ouvrir, puis, dans un terminal :
 ```bash
-git clone https://github.com/ruben-ctm/bigdata_project.git && cd bigdata_project
+git clone {REPO}.git && cd Projet_BigData
 bash src/run_all.sh        # les 6 \u00e9tapes ; les traces dat\u00e9es vont dans results/
 ```
 1. \u00c9tapes : `01_ingest` (t\u00e9l\u00e9chargement, manifeste, envoi S3) \u2192 `02_silver` (Spark) \u2192 `03_gold` (Spark) \u2192 `04_benchmark`
@@ -455,11 +464,10 @@ bash src/run_all.sh        # les 6 \u00e9tapes ; les traces dat\u00e9es vont dan
 3. **Dur\u00e9e** : {duree(sum(secs))} de calcul pour les six \u00e9tapes (run du {fr_date(day)}, `results/*.log`).
 4. **Red\u00e9marrer une \u00e9tape** : `STEPS="05_verify" bash src/run_all.sh` (accepte plusieurs \u00e9tapes). Les journaux s'ajoutent \u00e0 la
    suite ; pour repartir propre, supprimer `results/<\u00e9tape>.log` d'abord. `01_ingest` r\u00e9\u00e9crit le brut sur S3 ; `02` et `03` \u00e9crasent silver et gold.
-   Variables : `BUCKET`, `PREFIX`, `RESULTS_DIR`, `BENCH_RUNS=5`, `BENCH_SEED`, `SPARK_MAX_FACTOR=100`, `SPARK_DRIVER_MEMORY=3g`.
+   Variables : `BUCKET`, `PREFIX`, `RESULTS_DIR`, `BENCH_RUNS=5`, `BENCH_SEED`, `SPARK_MAX_FACTOR=100`, `SPARK_DRIVER_MEMORY`.
    `data/raw/*.dat` est ignor\u00e9 par Git.
 5. **Depuis un autre namespace** : `RESULTS_DIR=results/mon_run bash src/run_all.sh` (le bucket par d\u00e9faut est celui du namespace).
-   Une reproduction compl\u00e8te depuis un second namespace est dans `results/reproduction_antoine/`.
-6. **Documentation** : `python3 src/make_docs.py all` r\u00e9g\u00e9n\u00e8re `docs/` et ce README \u00e0 partir de `results/`.
+{repro}6. **Documentation** : `python3 src/make_docs.py all` r\u00e9g\u00e9n\u00e8re `docs/` et ce README \u00e0 partir de `results/`.
 
 ## R\u00e9sultats (run du {fr_date(day)})
 
