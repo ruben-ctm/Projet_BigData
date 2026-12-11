@@ -472,7 +472,7 @@ bash src/run_all.sh        # les 6 \u00e9tapes ; les traces dat\u00e9es vont dan
 ## R\u00e9sultats (run du {fr_date(day)})
 
 {n(total)} routes : {n(val)} valides, {n(rej)} rejet\u00e9es ({d(100 * rej / total, 2)} %) ; {top[0]['iata']} en t\u00eate avec {top[0]['routes_out']} routes
-sortantes ({atl[1]} destinations distinctes). Rapport : [PDF](report/RapportProjet_COMBE-TAMAIN_REVERSAT_DREAN-AVRILLON.pdf).
+sortantes ({atl[1]} destinations distinctes). Rapport : [PDF](docs/RapportProjet_COMBE-TAMAIN_REVERSAT_DREAN-AVRILLON.pdf).
 D\u00e9tails : [qualit\u00e9](docs/qualite.md), [mesures](docs/mesures.md), [pipeline](docs/pipeline.md), [\u00d7100](docs/echelle_x100.md),
 [incidents](docs/historique.md). Preuves : [evidence/](evidence/), [results/](results/). Tests : `python3 -m unittest discover -s tests`.
 """)
