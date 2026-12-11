@@ -52,6 +52,6 @@ bash src/run_all.sh        # les 6 étapes ; les traces datées vont dans result
 ## Résultats (run du 08/12/2026)
 
 67 663 routes : 66 771 valides, 892 rejetées (1,32 %) ; ATL en tête avec 915 routes
-sortantes (217 destinations distinctes). Rapport : [PDF](report/RapportProjet_COMBE-TAMAIN_REVERSAT_DREAN-AVRILLON.pdf).
+sortantes (217 destinations distinctes). Rapport : [PDF](docs/RapportProjet_COMBE-TAMAIN_REVERSAT_DREAN-AVRILLON.pdf).
 Détails : [qualité](docs/qualite.md), [mesures](docs/mesures.md), [pipeline](docs/pipeline.md), [×100](docs/echelle_x100.md),
 [incidents](docs/historique.md). Preuves : [evidence/](evidence/), [results/](results/). Tests : `python3 -m unittest discover -s tests`.
